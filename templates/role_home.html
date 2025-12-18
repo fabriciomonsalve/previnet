@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>PreviNet · App</title>
+  </head>
+  <body class="min-h-dvh bg-slate-950 text-slate-100">
+    <main class="mx-auto w-full max-w-md px-5 py-8">
+      <h1 class="text-xl font-semibold">Panel: {{ role }}</h1>
+      <p class="mt-2 text-sm text-slate-300">Módulo placeholder. Aquí va el contenido real según rol.</p>
+
+      <div class="mt-6 rounded-2xl bg-slate-900/60 p-5 ring-1 ring-white/10">
+        <p class="text-sm" id="who"></p>
+        <button id="logout" class="mt-4 w-full rounded-xl bg-slate-800 px-4 py-3 text-sm font-semibold ring-1 ring-white/10">Cerrar sesión</button>
+      </div>
+
+      <a href="/" class="mt-6 block text-center text-xs text-slate-400 underline">Volver</a>
+    </main>
+
+    <script>
+      const raw = localStorage.getItem('previnet_session_v1');
+      const who = document.getElementById('who');
+      const logout = document.getElementById('logout');
+
+      try {
+        const s = raw ? JSON.parse(raw) : null;
+        if (s && s.user && s.user.nombre) {
+          who.textContent = `Sesión: ${s.user.nombre} (${s.user.rol})`;
+        } else {
+          who.textContent = 'Sesión no encontrada.';
+        }
+      } catch {
+        who.textContent = 'Sesión no válida.';
+      }
+
+      logout.addEventListener('click', () => {
+        localStorage.removeItem('previnet_session_v1');
+        localStorage.removeItem('previnet_offline_cred_v1');
+        window.location.href = '/';
+      });
+    </script>
+  </body>
+</html>

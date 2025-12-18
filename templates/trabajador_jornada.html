@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0f172a" />
+
+    <link rel="manifest" href="/manifest.json" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>PreviNet · Inicio de Jornada</title>
+  </head>
+  <body class="min-h-dvh bg-slate-950 text-slate-100">
+    <main class="mx-auto w-full max-w-md px-5 py-8">
+      <header class="mb-6">
+        <h1 class="text-xl font-semibold tracking-tight">Inicio de jornada</h1>
+        <p class="mt-1 text-sm text-slate-300">Antes de iniciar actividades</p>
+      </header>
+
+      <section class="rounded-2xl bg-slate-900/60 p-5 ring-1 ring-white/10">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <p class="text-sm text-slate-300">Trabajador</p>
+            <p class="text-sm font-semibold" id="trabajadorNombre">—</p>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <p class="text-sm text-slate-300">Fecha y hora</p>
+            <p class="text-sm font-semibold" id="fechaHora">—</p>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <p class="text-sm text-slate-300">Estado</p>
+            <p class="text-sm font-semibold" id="estadoJornada">—</p>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <p class="text-sm text-slate-300">Paso actual</p>
+            <p class="text-sm font-semibold" id="pasoActual">—</p>
+          </div>
+        </div>
+
+        <button
+          id="btnIniciar"
+          class="mt-5 w-full rounded-xl bg-emerald-600 px-4 py-3 text-base font-semibold text-white shadow-sm active:bg-emerald-700 disabled:opacity-60"
+          type="button"
+        >
+          Iniciar jornada
+        </button>
+
+        <div class="mt-4 rounded-xl bg-slate-950/40 px-4 py-3 ring-1 ring-white/10">
+          <p class="text-sm" id="status">Cargando…</p>
+        </div>
+      </section>
+
+      <footer class="mt-6 text-center text-xs text-slate-400">
+        <button id="logout" class="underline" type="button">Cerrar sesión</button>
+      </footer>
+    </main>
+
+    <script src="/static/js/jornada.js"></script>
+  </body>
+</html>

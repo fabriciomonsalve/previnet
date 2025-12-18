@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0f172a" />
+
+    <link rel="manifest" href="/manifest.json" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>PreviNet · Ingreso</title>
+  </head>
+  <body class="min-h-dvh bg-slate-950 text-slate-100">
+    <main class="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center px-5 py-8">
+      <header class="mb-8">
+        <h1 class="text-2xl font-semibold tracking-tight">PreviNet</h1>
+        <p class="mt-1 text-sm text-slate-300">Ingreso rápido con PIN</p>
+      </header>
+
+      <section class="rounded-2xl bg-slate-900/60 p-5 shadow-sm ring-1 ring-white/10">
+        <form id="loginForm" class="space-y-4" autocomplete="off">
+          <div>
+            <label for="pin" class="block text-sm font-medium text-slate-200">PIN (4 a 6 dígitos)</label>
+            <input
+              id="pin"
+              name="pin"
+              inputmode="numeric"
+              pattern="[0-9]*"
+              maxlength="6"
+              minlength="4"
+              class="mt-2 w-full rounded-xl bg-slate-950 px-4 py-3 text-lg tracking-widest text-slate-100 ring-1 ring-white/10 focus:outline-none focus:ring-2 focus:ring-sky-500"
+              placeholder="••••"
+              required
+            />
+            <p id="helper" class="mt-2 text-xs text-slate-400">Si estás sin internet, igual puedes ingresar si ya iniciaste sesión antes en este equipo.</p>
+          </div>
+
+          <button
+            id="btnSubmit"
+            type="submit"
+            class="w-full rounded-xl bg-sky-600 px-4 py-3 text-base font-semibold text-white shadow-sm active:bg-sky-700 disabled:opacity-60"
+          >
+            Ingresar
+          </button>
+
+          <div class="rounded-xl bg-slate-950/40 px-4 py-3 ring-1 ring-white/10">
+            <p id="status" class="text-sm text-slate-200">Listo para ingresar.</p>
+          </div>
+        </form>
+      </section>
+
+      <footer class="mt-8 text-center text-xs text-slate-400">
+        <p>Uso en terreno · Offline-first</p>
+      </footer>
+    </main>
+
+    <script src="/static/js/auth.js"></script>
+  </body>
+</html>
